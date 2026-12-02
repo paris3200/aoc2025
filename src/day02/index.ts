@@ -1,29 +1,18 @@
 import run from "aocrunner";
 
-const parseInput = (rawInput: string) => {
-	const input = rawInput.split(",");
-	return input;
+const DEBUG = true;
+const TESTS_ONLY = true;
+
+const log = (...args: unknown[]) => {
+	if (DEBUG) console.log(...args);
 };
 
-const pattern = (s: string) => {
-	const n = s.length;
-	for (let i = 1; i <= n / 2; i++) {
-		if (n % i === 0) {
-			const substring = s.slice(0, i);
-			let repeated = "";
-			for (let j = 0; j < n / i; j++) {
-				repeated += substring;
-			}
-			if (repeated === s) {
-				const front = repeated.slice(0, repeated.length / 2);
-				const back = repeated.slice(repeated.length / 2, repeated.length);
-				if (front === back) {
-					return repeated;
-				}
-			}
-		}
-	}
-	return false;
+const parseInput = (rawInput: string) => rawInput.split(",");
+
+const isInvalidID = (id: string) => {
+	const firstHalf = id.slice(0, id.length / 2);
+	const secondHalf = id.slice(id.length / 2);
+	return firstHalf === secondHalf;
 };
 
 const pattern2 = (s: string) => {
@@ -42,40 +31,28 @@ const pattern2 = (s: string) => {
 	}
 	return false;
 };
-const range = (start: number, end: number) => {
-	const range = [];
-	for (let i = start; i <= end; i++) {
-		range.push(i);
+
+const range = (first: number, last: number) => {
+	const ids = [];
+	for (let i = first; i <= last; i++) {
+		ids.push(i);
 	}
-	return range;
+	return ids;
 };
 
-const string_to_range = (s: string) => {
-	const split = s.split("-");
-	const n = range(Number(split[0]), Number(split[1]));
-	return n;
+const expandRange = (idRange: string) => {
+	const [firstID, lastID] = idRange.split("-");
+	return range(Number(firstID), Number(lastID));
 };
 
 const part1 = (rawInput: string) => {
-	const input = parseInput(rawInput);
+	const idRanges = parseInput(rawInput);
 
-	const ids = [];
-	for (const productRange of input) {
-		const expandedRange = string_to_range(productRange);
-		for (const id of expandedRange) {
-			const match = pattern(String(id));
-			if (match) {
-				ids.push(match);
-			}
-		}
-	}
-
-	let sum = 0;
-	for (const id of ids) {
-		sum += Number(id);
-	}
-
-	return sum.toString();
+	return idRanges
+		.flatMap(expandRange)
+		.filter((id) => isInvalidID(String(id)))
+		.reduce((sum, id) => sum + id, 0)
+		.toString();
 };
 
 const part2 = (rawInput: string) => {
@@ -84,7 +61,7 @@ const part2 = (rawInput: string) => {
 	const ids = [];
 
 	for (const productRange of input) {
-		const expandedRange = string_to_range(productRange);
+		const expandedRange = expandRange(productRange);
 		for (const id of expandedRange) {
 			const match = pattern2(String(id));
 			if (match) {
@@ -93,12 +70,7 @@ const part2 = (rawInput: string) => {
 		}
 	}
 
-	let sum = 0;
-	for (const id of ids) {
-		sum += Number(id);
-	}
-
-	return sum.toString();
+	return ids.reduce((sum, id) => sum + Number(id), 0).toString();
 };
 
 run({
@@ -123,5 +95,5 @@ run({
 		solution: part2,
 	},
 	trimTestInputs: true,
-	onlyTests: false,
+	onlyTests: TESTS_ONLY,
 });
