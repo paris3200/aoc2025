@@ -1,31 +1,34 @@
 import run from "aocrunner";
 
-const DEBUG = true;
-const TESTS_ONLY = true;
+const DEBUG = false;
+const TESTS_ONLY = false;
 
 const log = (...args: unknown[]) => {
 	if (DEBUG) console.log(...args);
 };
 
+type IDCheck = (id: string) => boolean;
+
 const parseInput = (rawInput: string) => rawInput.split(",");
 
-const isInvalidID = (id: string) => {
+const isIDRepeatedTwice: IDCheck = (id) => {
 	const firstHalf = id.slice(0, id.length / 2);
 	const secondHalf = id.slice(id.length / 2);
 	return firstHalf === secondHalf;
 };
 
-const pattern2 = (s: string) => {
-	const n = s.length;
-	for (let i = 1; i <= n / 2; i++) {
-		if (n % i === 0) {
-			const substring = s.slice(0, i);
-			let repeated = "";
-			for (let j = 0; j < n / i; j++) {
-				repeated += substring;
-			}
-			if (repeated === s) {
-				return repeated;
+const isIDRepeatedAtLeastTwice: IDCheck = (id) => {
+	const idLength = id.length;
+	for (
+		let sequenceLength = 1;
+		sequenceLength <= idLength / 2;
+		sequenceLength++
+	) {
+		if (idLength % sequenceLength === 0) {
+			const sequence = id.slice(0, sequenceLength);
+			const repeated = sequence.repeat(idLength / sequenceLength);
+			if (repeated === id) {
+				return true;
 			}
 		}
 	}
@@ -45,9 +48,7 @@ const expandRange = (idRange: string) => {
 	return range(Number(firstID), Number(lastID));
 };
 
-const part1 = (rawInput: string) => {
-	const idRanges = parseInput(rawInput);
-
+const sumInvalidIDs = (idRanges: string[], isInvalidID: IDCheck) => {
 	return idRanges
 		.flatMap(expandRange)
 		.filter((id) => isInvalidID(String(id)))
@@ -55,22 +56,14 @@ const part1 = (rawInput: string) => {
 		.toString();
 };
 
+const part1 = (rawInput: string) => {
+	const idRanges = parseInput(rawInput);
+	return sumInvalidIDs(idRanges, isIDRepeatedTwice);
+};
+
 const part2 = (rawInput: string) => {
-	const input = parseInput(rawInput);
-
-	const ids = [];
-
-	for (const productRange of input) {
-		const expandedRange = expandRange(productRange);
-		for (const id of expandedRange) {
-			const match = pattern2(String(id));
-			if (match) {
-				ids.push(match);
-			}
-		}
-	}
-
-	return ids.reduce((sum, id) => sum + Number(id), 0).toString();
+	const idRanges = parseInput(rawInput);
+	return sumInvalidIDs(idRanges, isIDRepeatedAtLeastTwice);
 };
 
 run({
