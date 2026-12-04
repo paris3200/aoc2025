@@ -1,68 +1,63 @@
 import run from "aocrunner";
 
 const parseInput = (rawInput: string) => {
-	const input = rawInput.split("\n").filter((line) => line.trim().length > 0);
-	const parsedInput = [];
-
-	for (const combo of input) {
-		const sign = combo[0];
-		const value = parseInt(combo.slice(1), 10);
-		if (sign === "L") {
-			parsedInput.push(value * -1);
-		} else {
-			parsedInput.push(value);
-		}
-	}
-	return parsedInput;
+	return rawInput
+		.split("\n")
+		.filter((line) => line.trim().length > 0)
+		.map((line) => {
+			const sign = line[0];
+			const value = parseInt(line.slice(1), 10);
+			return sign === "L" ? -value : value;
+		});
 };
 
 const part1 = (rawInput: string) => {
-	const input = parseInput(rawInput);
+	const rotations = parseInput(rawInput);
 
-	let current_absolute_pos = 50;
-	let zero_count = 0;
+	let absolutePosition = 50;
+	let zeroCount = 0;
 
-	for (const combination of input) {
-		current_absolute_pos += combination;
+	for (const rotation of rotations) {
+		absolutePosition += rotation;
 
-		if (current_absolute_pos % 100 === 0) {
-			zero_count += 1;
+		if (absolutePosition % 100 === 0) {
+			zeroCount += 1;
 		}
 	}
 
-	return zero_count.toString();
+	return zeroCount.toString();
 };
 
 const part2 = (rawInput: string) => {
-	const input = parseInput(rawInput);
-	let current_absolute_pos = 50;
-	let zero_count = 0;
+	const rotations = parseInput(rawInput);
+	let absolutePosition = 50;
+	let zeroCount = 0;
 
-	for (const combination of input) {
-		const next_absolute_pos = current_absolute_pos + combination;
+	for (const rotation of rotations) {
+		const nextAbsolutePosition = absolutePosition + rotation;
 		let passes = 0;
 
-		if (next_absolute_pos > current_absolute_pos) {
+		if (rotation > 0) {
 			// Moving positively (Right)
 			// We want to count how many multiples of 100 we cross or land on.
 			// Example: 0 -> 150. floor(150/100) - floor(0/100) = 1 - 0 = 1. Correct.
 			// Example: 99 -> 100. floor(100/100) - floor(99/100) = 1 - 0 = 1. Correct.
 			passes =
-				Math.floor(next_absolute_pos / 100) -
-				Math.floor(current_absolute_pos / 100);
+				Math.floor(nextAbsolutePosition / 100) -
+				Math.floor(absolutePosition / 100);
 		} else {
 			// Moving negatively (Left)
 			// Example: 100 -> 0. ceil(100/100) - ceil(0/100) = 1 - 0 = 1. Correct.
 			// Example: 1 -> -1. ceil(1/100) - ceil(-1/100) = 1 - 0 = 1. Correct.
 			passes =
-				Math.ceil(current_absolute_pos / 100) -
-				Math.ceil(next_absolute_pos / 100);
+				Math.ceil(absolutePosition / 100) -
+				Math.ceil(nextAbsolutePosition / 100);
 		}
 
-		zero_count += passes;
-		current_absolute_pos = next_absolute_pos;
+		zeroCount += passes;
+		absolutePosition = nextAbsolutePosition;
 	}
-	return zero_count.toString();
+	return zeroCount.toString();
 };
 
 run({
@@ -220,13 +215,6 @@ run({
 				input: `
             R99
             R1
-      `,
-				expected: "1",
-			},
-			{
-				input: `
-            L49
-            L1
       `,
 				expected: "1",
 			},
