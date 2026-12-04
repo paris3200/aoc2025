@@ -9,6 +9,10 @@ type Point = {
 	z: number;
 };
 
+const log = (...args: unknown[]) => {
+	if (DEBUG) console.log(...args);
+};
+
 const pointKey = (p: Point): string => `${p.x},${p.y},${p.z}`;
 
 const parseInput = (rawInput: string) => {
@@ -46,12 +50,13 @@ const connect = (
 	key1: string,
 	key2: string,
 	parent: Map<string, string>,
-): void => {
+): boolean => {
 	const root1 = findRoot(key1, parent);
 	const root2 = findRoot(key2, parent);
 
-	if (root1 === root2) return;
+	if (root1 === root2) return false;
 	parent.set(root1, root2);
+	return true;
 };
 
 type Pair = { key1: string; key2: string; dist: number };
@@ -116,8 +121,31 @@ const part1 = (rawInput: string) => {
 		.toString();
 };
 
-const part2 = (_rawInput: string) => {
-	return;
+const xOf = (key: string) => Number(key.split(",")[0]);
+const part2 = (rawInput: string) => {
+	const points = parseInput(rawInput);
+	const pairs = sortedPairs(points);
+
+	// Initialize Union-Find for all points
+	const parent = new Map<string, string>();
+	points.forEach((p) => {
+		const key = pointKey(p);
+		parent.set(key, key);
+	});
+
+	let circuits = points.length; // every box starts as its own circuit
+
+	for (const { key1, key2 } of pairs) {
+		if (connect(key1, key2, parent)) {
+			circuits -= 1;
+		}
+		if (circuits === 1) {
+			return (xOf(key1) * xOf(key2)).toString();
+		}
+		// log({ key1, key2, circuits });
+	}
+
+	return "no single circuit"; // shouldn't get here
 };
 
 run({
@@ -153,6 +181,31 @@ run({
 	},
 	part2: {
 		tests: [
+			{
+				input: `
+			162,817,812
+			57,618,57
+			906,360,560
+			592,479,940
+			352,342,300
+			466,668,158
+			542,29,236
+			431,825,988
+			739,650,466
+			52,470,668
+			216,146,977
+			819,987,18
+			117,168,530
+			805,96,715
+			346,949,466
+			970,615,88
+			941,993,340
+			862,61,35
+			984,92,344
+			425,690,689
+			`,
+				expected: "25272",
+			},
 			// {
 			//   input: ``,
 			//   expected: "",
