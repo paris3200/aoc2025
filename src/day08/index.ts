@@ -1,6 +1,5 @@
 import run from "aocrunner";
 
-const DEBUG = true;
 const TESTS_ONLY = false;
 
 type Point = {
@@ -9,21 +8,13 @@ type Point = {
 	z: number;
 };
 
-const log = (...args: unknown[]) => {
-	if (DEBUG) console.log(...args);
-};
-
 const pointKey = (p: Point): string => `${p.x},${p.y},${p.z}`;
 
-const parseInput = (rawInput: string) => {
-	const lines = rawInput.split("\n");
-	const points: Point[] = [];
-	lines.forEach((line) => {
-		const coords = line.split(",").map(Number);
-		points.push({ x: coords[0], y: coords[1], z: coords[2] } as Point);
+const parseInput = (rawInput: string): Point[] => {
+	return rawInput.split("\n").map((line) => {
+		const [x, y, z] = line.split(",").map(Number);
+		return { x, y, z };
 	});
-
-	return points;
 };
 
 const distance = (p1: Point, p2: Point): number => {
@@ -142,7 +133,6 @@ const part2 = (rawInput: string) => {
 		if (circuits === 1) {
 			return (xOf(key1) * xOf(key2)).toString();
 		}
-		// log({ key1, key2, circuits });
 	}
 
 	return "no single circuit"; // shouldn't get here
