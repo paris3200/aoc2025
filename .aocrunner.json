@@ -110,13 +110,13 @@
 				"solved": true,
 				"result": "123420",
 				"attempts": [],
-				"time": 508.287588
+				"time": 513.647745
 			},
 			"part2": {
 				"solved": true,
 				"result": "673096646",
 				"attempts": [],
-				"time": 513.67827
+				"time": 493.199669
 			}
 		},
 		{
@@ -124,13 +124,13 @@
 				"solved": true,
 				"result": "4748769124",
 				"attempts": ["4666854504"],
-				"time": 44.644094
+				"time": 2.436509
 			},
 			"part2": {
-				"solved": false,
-				"result": null,
+				"solved": true,
+				"result": "1525991432",
 				"attempts": [],
-				"time": null
+				"time": 269.338263
 			}
 		},
 		{
