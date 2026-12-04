@@ -106,84 +106,47 @@ const increaseJoltage = (state: number[], button: number[]): number[] => {
 	});
 };
 
+// Give a list of buttons, list every set of them
+const allButtonSets = (buttons: number[]): number[][] => {
+	const subsets: number[][] = [[]];
+
+	for (const button of buttons) {
+		const currentLength = subsets.length;
+		for (let i = 0; i < currentLength; i++) {
+			subsets.push([...subsets[i], button]);
+		}
+	}
+	return subsets;
+};
+
 const part2 = (rawInput: string) => {
 	const machines = parseInput(rawInput);
-	const results: number[] = [];
-	//
-	// console.log("Total machines:", machines.length);
-	// console.log("First machine target:", machines[0].joltage);
-	// console.log("First machine buttons:", machines[0].buttons.length);
+	// log("Machine", machines[0]);
+	const buttonGroups = allButtonSets(machines[0].buttons);
+	console.log("joltage", machines[0].joltage);
+	const joltagePattern = parseInt(
+		machines[0].joltage.map((num) => num % 2).join(""),
+		2,
+	);
 
-	// machines.forEach((machine, machineIndex) => {
-	// 	console.log(`\nProcessing machine ${machineIndex + 1}/${machines.length}`);
-	//
-	// 	const buttons = machine.buttons;
-	// 	const visited = new Set<string>();
-	// 	const length = machine.joltage.length;
-	// 	const initialState = Array(length).fill(0).join(",");
-	// 	const queue: Array<{ state: string; count: number }> = [
-	// 		{
-	// 			state: initialState,
-	// 			count: 0,
-	// 		},
-	// 	];
-	//
-	// 	visited.add(initialState);
-	// 	let minPresses = -1;
-	// 	const targetState = machine.joltage.join(",");
-	// 	let iterations = 0;
-	//
-	// 	while (queue.length > 0) {
-	// 		const item = queue.shift();
-	// 		if (!item) break;
-	// 		const { state, count } = item;
-	//
-	// 		iterations++;
-	// 		if (iterations % 10000 === 0) {
-	// 			console.log(
-	// 				`  Iterations: ${iterations}, Queue: ${queue.length}, Visited: ${visited.size}, Depth: ${count}`,
-	// 			);
-	// 		}
-	//
-	// 		if (state === targetState) {
-	// 			minPresses = count;
-	// 			console.log(`  Found solution: ${minPresses} presses`);
-	// 			break;
-	// 		}
-	//
-	// 		buttons.forEach((button) => {
-	// 			const stateArray = state.split(",").map(Number);
-	// 			const buttonArray = button.split("").map(Number);
-	// 			const newStateArray = increaseJoltage(stateArray, buttonArray);
-	//
-	// 			// Prune states where any value exceeds the target
-	// 			const exceedsTarget = newStateArray.some(
-	// 				(val, idx) => val > machine.joltage[idx],
-	// 			);
-	// 			if (exceedsTarget) return;
-	//
-	// 			const newState = newStateArray.join(",");
-	// 			if (!visited.has(newState)) {
-	// 				visited.add(newState);
-	// 				queue.push({ state: newState, count: count + 1 });
-	// 			}
-	// 		});
-	// 	}
-	//
-	// 	results.push(minPresses);
-	// 	console.log(`Machine ${machineIndex + 1} result: ${minPresses}`);
-	//
-	// 	// Only process first machine for debugging
-	// 	if (machineIndex === 0) {
-	// 		console.log("Stopping after first machine for debugging");
-	// 		return;
-	// 	}
-	// });
-	// const sum = results.reduce((sum, currentValue) => {
-	// 	return sum + currentValue;
-	// });
-	// log(machines);
-	//
+	console.log("joltagePattern", joltagePattern);
+	const matches = [];
+	for (const group of buttonGroups) {
+		let pattern = 0;
+		for (const button of group) {
+			pattern = pattern ^ button;
+		}
+		// log(
+		// 	group.map((b) => b.toString(2)),
+		// 	"→",
+		// 	pattern.toString(2),
+		// );
+		if (pattern === joltagePattern) {
+			matches.push(group);
+		}
+	}
+	log("Matches", matches);
+
 	return "";
 };
 
