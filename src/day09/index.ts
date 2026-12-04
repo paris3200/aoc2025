@@ -1,7 +1,7 @@
 import run from "aocrunner";
 
 const DEBUG = true;
-const TESTS_ONLY = true;
+const TESTS_ONLY = false;
 
 type Point = {
 	x: number;
@@ -36,7 +36,7 @@ const _distance = (p1: Point, p2: Point): number => {
 	return Math.sqrt(dx * dx + dy * dy);
 };
 
-const area = (p1: Point, p2: Point): number => {
+const getArea = (p1: Point, p2: Point): number => {
 	const dx = Math.abs(p1.x - p2.x) + 1;
 	const dy = Math.abs(p1.y - p2.y) + 1;
 	return dx * dy;
@@ -50,7 +50,7 @@ const mapArea = (points: Point[]): areaMap => {
 
 		for (const p2 of points) {
 			if (p1 !== p2) {
-				neighbors.set(pointKey(p2), area(p1, p2));
+				neighbors.set(pointKey(p2), getArea(p1, p2));
 			}
 		}
 
@@ -93,18 +93,17 @@ const isVertical = (pt1: Point, pt2: Point): boolean => {
 	}
 	return false;
 };
+
 const part1 = (rawInput: string) => {
 	const points = parseInput(rawInput);
-	const distanceMap = mapArea(points);
-	// log("DistanceMap: ", distanceMap)
-	const { key1, key2 } = furtherstPoint(points, distanceMap);
-	// log("Key1: ", key1)
-	// log("Key2: ", key2)
-
-	const map = distanceMap.get(key1);
-	const area = map.get(key2);
-
-	return area?.toString();
+	let largest = 0;
+	for (let i = 0; i < points.length; i++) {
+		for (let j = i + 1; j < points.length; j++) {
+			const area = getArea(points[i], points[j]);
+			largest = Math.max(largest, area);
+		}
+	}
+	return largest.toString();
 };
 
 const getEdges = (points: Point[]) => {
