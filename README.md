@@ -18,24 +18,11 @@
 [![Day](https://badgen.net/badge/05/%E2%98%85%E2%98%85/green)](src/day05)
 [![Day](https://badgen.net/badge/06/%E2%98%85%E2%98%85/green)](src/day06)
 [![Day](https://badgen.net/badge/07/%E2%98%85%E2%98%85/green)](src/day07)
-[![Day](https://badgen.net/badge/08/%E2%98%85%E2%98%86/yellow)](src/day08)
-[![Day](https://badgen.net/badge/09/%E2%98%85%E2%98%86/yellow)](src/day09)
+[![Day](https://badgen.net/badge/08/%E2%98%85%E2%98%85/green)](src/day08)
+[![Day](https://badgen.net/badge/09/%E2%98%85%E2%98%85/green)](src/day09)
 [![Day](https://badgen.net/badge/10/%E2%98%85%E2%98%86/yellow)](src/day10)
 [![Day](https://badgen.net/badge/11/%E2%98%85%E2%98%85/green)](src/day11)
 ![Day](https://badgen.net/badge/12/%E2%98%86%E2%98%86/gray)
-![Day](https://badgen.net/badge/13/%E2%98%86%E2%98%86/gray)
-![Day](https://badgen.net/badge/14/%E2%98%86%E2%98%86/gray)
-![Day](https://badgen.net/badge/15/%E2%98%86%E2%98%86/gray)
-![Day](https://badgen.net/badge/16/%E2%98%86%E2%98%86/gray)
-![Day](https://badgen.net/badge/17/%E2%98%86%E2%98%86/gray)
-![Day](https://badgen.net/badge/18/%E2%98%86%E2%98%86/gray)
-![Day](https://badgen.net/badge/19/%E2%98%86%E2%98%86/gray)
-![Day](https://badgen.net/badge/20/%E2%98%86%E2%98%86/gray)
-![Day](https://badgen.net/badge/21/%E2%98%86%E2%98%86/gray)
-![Day](https://badgen.net/badge/22/%E2%98%86%E2%98%86/gray)
-![Day](https://badgen.net/badge/23/%E2%98%86%E2%98%86/gray)
-![Day](https://badgen.net/badge/24/%E2%98%86%E2%98%86/gray)
-![Day](https://badgen.net/badge/25/%E2%98%86%E2%98%86/gray)
 
 <!--/SOLUTIONS-->
 
@@ -76,9 +63,9 @@ Both parts: 2.764ms
 
 ```
 Day 02
-Time part 1: 475.504ms
-Time part 2: 478.382ms
-Both parts: 953.886ms
+Time part 1: 300.09ms
+Time part 2: 411.39ms
+Both parts: 711.481ms
 ```
 
 ```
@@ -118,16 +105,16 @@ Both parts: 6.194ms
 
 ```
 Day 08
-Time part 1: 10038.334ms
-Time part 2: -
-Both parts: 10038.334ms
+Time part 1: 513.648ms
+Time part 2: 493.2ms
+Both parts: 1006.847ms
 ```
 
 ```
 Day 09
-Time part 1: 44.644ms
-Time part 2: -
-Both parts: 44.644ms
+Time part 1: 2.437ms
+Time part 2: 269.338ms
+Both parts: 271.775ms
 ```
 
 ```
@@ -139,9 +126,9 @@ Both parts: 188.613ms
 
 ```
 Day 11
-Time part 1: 1.215ms
-Time part 2: 2.037ms
-Both parts: 3.251ms
+Time part 1: 1.315ms
+Time part 2: 2.136ms
+Both parts: 3.451ms
 ```
 
 ```
@@ -152,99 +139,8 @@ Both parts: -
 ```
 
 ```
-Day 13
-Time part 1: -
-Time part 2: -
-Both parts: -
-```
-
-```
-Day 14
-Time part 1: -
-Time part 2: -
-Both parts: -
-```
-
-```
-Day 15
-Time part 1: -
-Time part 2: -
-Both parts: -
-```
-
-```
-Day 16
-Time part 1: -
-Time part 2: -
-Both parts: -
-```
-
-```
-Day 17
-Time part 1: -
-Time part 2: -
-Both parts: -
-```
-
-```
-Day 18
-Time part 1: -
-Time part 2: -
-Both parts: -
-```
-
-```
-Day 19
-Time part 1: -
-Time part 2: -
-Both parts: -
-```
-
-```
-Day 20
-Time part 1: -
-Time part 2: -
-Both parts: -
-```
-
-```
-Day 21
-Time part 1: -
-Time part 2: -
-Both parts: -
-```
-
-```
-Day 22
-Time part 1: -
-Time part 2: -
-Both parts: -
-```
-
-```
-Day 23
-Time part 1: -
-Time part 2: -
-Both parts: -
-```
-
-```
-Day 24
-Time part 1: -
-Time part 2: -
-Both parts: -
-```
-
-```
-Day 25
-Time part 1: -
-Time part 2: -
-Both parts: -
-```
-
-```
-Total stars: 19/50
-Total time: 11284.385ms
+Total stars: 21/24
+Total time: 2237.822ms
 ```
 
 <!--/RESULTS-->
