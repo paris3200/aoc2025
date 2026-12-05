@@ -1,67 +1,48 @@
 import run from "aocrunner";
 
+const TESTS_ONLY = false;
+
 const parseInput = (rawInput: string) => {
-	const input = rawInput.split("\n");
-	return input;
+	return rawInput.split("\n").map((line) => line.split("").map(Number));
 };
 
-const buildLargestNumber = (bat: number[], count: number): number => {
-	const range: number[] = [];
+// Pick `connections` digits left to right, each time taking the largest digit
+// that still leaves enough digits after it for the remaining picks.
+const getLargestJoltage = (bank: number[], connections: number): number => {
 	const result: number[] = [];
-	for (let i = count - 1; i >= 0; i--) {
-		range.push(i);
-		result.push(0);
-	}
 
-	let resultIndex = 0;
-
-	let index = 0;
-	for (const offset of range) {
-		for (let i = index; i < bat.length - offset; i++) {
-			if (bat[i] > result[resultIndex]) {
-				result[resultIndex] = bat[i];
-				index = i;
+	let start = 0;
+	for (let remaining = connections - 1; remaining >= 0; remaining--) {
+		let best = 0;
+		for (let i = start; i < bank.length - remaining; i++) {
+			if (bank[i] > best) {
+				best = bank[i];
+				start = i;
 			}
 		}
-		index++;
-		resultIndex++;
+		result.push(best);
+		start++;
 	}
 
 	return Number(result.join(""));
 };
 
 const part1 = (rawInput: string) => {
-	const input = parseInput(rawInput);
+	const batteryBanks = parseInput(rawInput);
 
-	const jolts = [];
-	for (const bank of input) {
-		const batt = bank.split("").map(Number);
-		jolts.push(buildLargestNumber(batt, 2));
-	}
-
-	let sum = 0;
-	jolts.forEach((number) => {
-		sum += number;
-	});
-
-	return sum.toString();
+	return batteryBanks
+		.map((bank) => getLargestJoltage(bank, 2))
+		.reduce((totalJoltage, jolt) => totalJoltage + jolt, 0)
+		.toString();
 };
 
 const part2 = (rawInput: string) => {
-	const input = parseInput(rawInput);
+	const batteryBanks = parseInput(rawInput);
 
-	const jolts = [];
-	for (const bank of input) {
-		const batt = bank.split("").map(Number);
-		jolts.push(buildLargestNumber(batt, 12));
-	}
-
-	let sum = 0;
-	jolts.forEach((number) => {
-		sum += number;
-	});
-
-	return sum.toString();
+	return batteryBanks
+		.map((bank) => getLargestJoltage(bank, 12))
+		.reduce((totalJoltage, jolt) => totalJoltage + jolt, 0)
+		.toString();
 };
 
 run({
@@ -94,5 +75,5 @@ run({
 		solution: part2,
 	},
 	trimTestInputs: true,
-	onlyTests: true,
+	onlyTests: TESTS_ONLY,
 });
